@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Service | XYZ Computer & Mobile Service Centre</title>
+  <meta name="description" content="Book a repair or service appointment online at XYZ Computer & Mobile Service Centre. Fast turnaround, transparent pricing, 90-day warranty." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .book-hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-3) 50%, #0a2a6e 100%);
+      padding: 130px 0 80px;
+      position: relative; overflow: hidden;
+    }
+    .book-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(10,86,232,.3) 0%, transparent 70%);
+    }
+    .book-hero .container { position: relative; z-index: 1; }
+    .book-feature {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .book-feature i { color: var(--success); font-size: 1.1rem; flex-shrink: 0; }
+    .book-feature span { color: rgba(255,255,255,.8); font-size: .95rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .service-option {
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: .85rem 1rem;
+      cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: .6rem;
+    }
+    .service-option:hover { border-color: var(--blue-primary); background: var(--blue-light); }
+    .service-option input[type="radio"] { accent-color: var(--blue-primary); width: 16px; height: 16px; flex-shrink: 0; }
+    .service-option label { cursor: pointer; font-size: .9rem; font-weight: 500; margin: 0; flex: 1; }
+    .service-option i { color: var(--blue-primary); font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+<nav class="xyz-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-brand-icon"><i class="bi bi-cpu"></i></div>
+      XYZ <span>Service</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html" class="btn-primary-custom nav-cta"><i class="bi bi-calendar-check"></i> Book Service</a>
+    </div>
+    <button class="nav-toggle"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="book-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <p class="text-uppercase mb-2" style="color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:2px;">Book a Service</p>
+        <h1 style="color:white;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:1rem;">Fast, Reliable <br><span style="color:var(--accent)">Device Repair</span></h1>
+        <p style="color:rgba(255,255,255,.7);margin-bottom:2rem;font-weight:300;">Fill in the form and we'll get back to you within 30 minutes. Walk-ins always welcome too!</p>
+        <div class="book-feature"><i class="bi bi-check-circle-fill"></i><span>Free diagnosis and upfront quote</span></div>
+        <div class="book-feature"><i class="bi bi-check-circle-fill"></i><span>90-day warranty on all repairs</span></div>
+        <div class="book-feature"><i class="bi bi-check-circle-fill"></i><span>Same-day service available</span></div>
+        <div class="book-feature"><i class="bi bi-check-circle-fill"></i><span>Genuine parts only</span></div>
+        <div class="book-feature"><i class="bi bi-check-circle-fill"></i><span>Expert certified technicians</span></div>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-card reveal">
+          <h4 class="mb-4" style="font-family:var(--font-head);font-weight:800;">Book Your Service</h4>
+
+          <form id="bookForm" class="validated-form" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="fname">Full Name <span style="color:#ef4444">*</span></label>
+                  <input type="text" id="fname" name="fname" class="form-control-custom" placeholder="Your full name" required />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="phone">Phone Number <span style="color:#ef4444">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-control-custom" placeholder="+91 XXXXX XXXXX" required />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="email">Email Address</label>
+                  <input type="email" id="email" name="email" class="form-control-custom" placeholder="your@email.com" />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="device">Device Brand & Model <span style="color:#ef4444">*</span></label>
+                  <input type="text" id="device" name="device" class="form-control-custom" placeholder="e.g. Samsung Galaxy A55" required />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label-custom">Service Type <span style="color:#ef4444">*</span></label>
+              <select id="serviceType" name="serviceType" class="form-control-custom" required>
+                <option value="" disabled selected>-- Select a Service --</option>
+                <option value="laptop-repair">Laptop Repair</option>
+                <option value="mobile-repair">Mobile / Smartphone Repair</option>
+                <option value="desktop-service">Desktop / PC Service</option>
+                <option value="data-recovery">Data Recovery</option>
+                <option value="software-install">Software Installation</option>
+                <option value="hardware-upgrade">Hardware Upgrade</option>
+                <option value="screen-replacement">Screen Replacement</option>
+                <option value="battery-replacement">Battery Replacement</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label-custom" for="issue">Describe the Issue <span style="color:#ef4444">*</span></label>
+              <textarea id="issue" name="issue" class="form-control-custom" rows="4" placeholder="Please describe what's wrong with your device in as much detail as possible..." required style="resize:vertical;min-height:100px;"></textarea>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="prefDate">Preferred Date</label>
+                  <input type="date" id="prefDate" name="prefDate" class="form-control-custom" />
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label-custom" for="prefTime">Preferred Time</label>
+                  <select id="prefTime" name="prefTime" class="form-control-custom">
+                    <option value="" disabled selected>-- Select time slot --</option>
+                    <option>9:00 AM – 11:00 AM</option>
+                    <option>11:00 AM – 1:00 PM</option>
+                    <option>1:00 PM – 3:00 PM</option>
+                    <option>3:00 PM – 5:00 PM</option>
+                    <option>5:00 PM – 7:00 PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-custom w-100 justify-content-center" style="padding:.85rem">
+              <i class="bi bi-send-fill"></i> Submit Booking Request
+            </button>
+
+            <div class="form-success-msg">
+              <i class="bi bi-check-circle-fill me-2" style="color:var(--success)"></i>
+              <strong>Booking received!</strong> Our team will contact you within 30 minutes to confirm. Thank you!
+            </div>
+          </form>
+
+          <p class="text-center mt-3 mb-0" style="font-size:.82rem;color:var(--gray-400);">
+            <i class="bi bi-lock-fill"></i> Your information is secure and will not be shared.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CONTACT -->
+<section class="section-pad bg-light-blue">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">Other Ways to <span>Reach Us</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="text-center p-4 bg-white rounded-4 border h-100" style="border-color:var(--gray-200)!important;transition:var(--transition)">
+          <div class="why-icon mb-3"><i class="bi bi-telephone-fill"></i></div>
+          <h6 style="font-family:var(--font-head);font-weight:700;">Call Us</h6>
+          <a href="tel:+919999999999" style="color:var(--blue-primary);font-weight:600;">+91 99999 99999</a>
+          <p style="font-size:.82rem;color:var(--gray-400);margin-top:.3rem">Mon–Sat, 9 AM – 7 PM</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="text-center p-4 bg-white rounded-4 border h-100" style="border-color:var(--gray-200)!important">
+          <div class="why-icon mb-3" style="background:#25d366"><i class="bi bi-whatsapp"></i></div>
+          <h6 style="font-family:var(--font-head);font-weight:700;">WhatsApp</h6>
+          <a href="https://wa.me/919999999999" target="_blank" style="color:var(--blue-primary);font-weight:600;">Chat Now</a>
+          <p style="font-size:.82rem;color:var(--gray-400);margin-top:.3rem">Instant response</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="text-center p-4 bg-white rounded-4 border h-100" style="border-color:var(--gray-200)!important">
+          <div class="why-icon mb-3"><i class="bi bi-envelope-fill"></i></div>
+          <h6 style="font-family:var(--font-head);font-weight:700;">Email Us</h6>
+          <a href="mailto:info@xyzservice.in" style="color:var(--blue-primary);font-weight:600;">info@xyzservice.in</a>
+          <p style="font-size:.82rem;color:var(--gray-400);margin-top:.3rem">Reply within 2 hours</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="text-center p-4 bg-white rounded-4 border h-100" style="border-color:var(--gray-200)!important">
+          <div class="why-icon mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+          <h6 style="font-family:var(--font-head);font-weight:700;">Walk In</h6>
+          <p style="color:var(--blue-primary);font-weight:600;font-size:.9rem;">123, Main Bazaar Road, Erode</p>
+          <p style="font-size:.82rem;color:var(--gray-400);margin-top:.3rem">No appointment needed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="xyz-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-logo"><i class="bi bi-cpu" style="color:var(--accent);font-size:1.4rem"></i> XYZ <span>Service</span></div>
+      <p class="footer-desc">Your trusted partner for computer and mobile repairs since 2010.</p>
+      <div class="footer-social">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Quick Links</p>
+      <ul class="footer-links">
+        <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+        <li><a href="services.html"><i class="bi bi-chevron-right"></i>Services</a></li>
+        <li><a href="products.html"><i class="bi bi-chevron-right"></i>Products</a></li>
+        <li><a href="about.html"><i class="bi bi-chevron-right"></i>About Us</a></li>
+        <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Contact</a></li>
+        <li><a href="book.html"><i class="bi bi-chevron-right"></i>Book Service</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Services</p>
+      <ul class="footer-links">
+        <li><a href="services.html"><i class="bi bi-chevron-right"></i>Laptop Repair</a></li>
+        <li><a href="services.html"><i class="bi bi-chevron-right"></i>Mobile Repair</a></li>
+        <li><a href="services.html"><i class="bi bi-chevron-right"></i>Desktop Services</a></li>
+        <li><a href="services.html"><i class="bi bi-chevron-right"></i>Data Recovery</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <ul class="footer-contact">
+        <li><i class="bi bi-geo-alt-fill"></i><span>123, Main Bazaar Road,<br>Erode – 638001, Tamil Nadu</span></li>
+        <li><i class="bi bi-telephone-fill"></i><span><a href="tel:+919999999999">+91 99999 99999</a></span></li>
+        <li><i class="bi bi-envelope-fill"></i><span><a href="mailto:info@xyzservice.in">info@xyzservice.in</a></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 XYZ Computer & Mobile Service Centre. All rights reserved.</p>
+    <p>Made with <i class="bi bi-heart-fill" style="color:#ef4444"></i> for our customers</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Set min date for booking
+  const dateInput = document.getElementById('prefDate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>
+</body>
+</html>
